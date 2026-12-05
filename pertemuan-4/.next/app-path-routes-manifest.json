@@ -1,0 +1,9 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/api/watchlist/[id]/route": "/api/watchlist/[id]",
+  "/api/watchlist/route": "/api/watchlist",
+  "/film/[id]/page": "/film/[id]",
+  "/film/page": "/film",
+  "/page": "/"
+}

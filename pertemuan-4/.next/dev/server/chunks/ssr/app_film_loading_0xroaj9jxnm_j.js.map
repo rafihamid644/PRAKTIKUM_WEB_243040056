@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///C:/Tugas09_Integrasi_B_243040056/PRAKTIKUM_WEB_243040056/pertemuan-4/app/film/loading.js"],"sourcesContent":["export default function LoadingFilm() {\r\n  return (\r\n    <div className=\"space-y-5\" aria-live=\"polite\">\r\n      <p className=\"animate-pulse text-sm font-semibold text-indigo-800\">Mengambil daftar film dari TVmaze...</p>\r\n      <div className=\"grid gap-4 sm:grid-cols-2 lg:grid-cols-3\">\r\n        {[1, 2, 3, 4, 5, 6].map((item) => <div key={item} className=\"h-56 animate-pulse rounded-2xl bg-slate-200\" />)}\r\n      </div>\r\n    </div>\r\n  );\r\n}\r\n"],"names":["LoadingFilm","className","map","item"],"mappings":";;;;;;AAAe,SAASA;IACtB,qBACE,8OAAC;QAAIC,WAAU;QAAY,aAAU;;0BACnC,8OAAC;gBAAEA,WAAU;0BAAsD;;;;;;0BACnE,8OAAC;gBAAIA,WAAU;0BACZ;oBAAC;oBAAG;oBAAG;oBAAG;oBAAG;oBAAG;iBAAE,CAACC,GAAG,CAAC,CAACC,qBAAS,8OAAC;wBAAeF,WAAU;uBAAhBE;;;;;;;;;;;;;;;;AAIpD"}}]
+}

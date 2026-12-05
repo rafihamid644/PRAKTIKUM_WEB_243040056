@@ -1,0 +1,9 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/watchlist/[id]/route": "app/api/watchlist/[id]/route.js",
+  "/api/watchlist/route": "app/api/watchlist/route.js",
+  "/film/[id]/page": "app/film/[id]/page.js",
+  "/film/page": "app/film/page.js",
+  "/page": "app/page.js"
+}

@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 16, "column": 0}, "map": {"version":3,"sources":["file:///C:/Tugas09_Integrasi_B_243040056/PRAKTIKUM_WEB_243040056/pertemuan-4/app/page.js"],"sourcesContent":["import KatalogMenuClient from \"./components/KatalogMenuClient\";\r\n\r\nexport default function HomePage() {\r\n  return <KatalogMenuClient />;\r\n}\r\n"],"names":["HomePage","KatalogMenuClient"],"mappings":";;;;;;;;;;;;AAEe,SAASA;IACtB,qBAAO,8OAACC;;;;;AACV"}}]
+}

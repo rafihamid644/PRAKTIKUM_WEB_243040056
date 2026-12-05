@@ -1,0 +1,30 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/3l5l8-x2c57rc.js"
+3:I[22016,["$2"],""]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+a:"$Sreact.suspense"
+c:I[97367,["$2"],"OutletBoundary"]
+10:"ViewportBoundary"
+11:I[97367,["$2"],"$10"]
+12:"MetadataBoundary"
+13:I[97367,["$2"],"$12"]
+:HL["/_next/static/chunks/2bjd260dc53lv.css","style"]
+7:X
+7:C
+8:X
+8:300
+8:C
+f:X
+f:C
+9:[["children",{"s":"__PAGE__","h":49314,"d":{"r":["$","$1","c",{"children":[["$","$a",null,{"fallback":["$","p",null,{"className":"rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500","children":"Memuat watchlist..."}],"children":"$Lb"}],[["$","script","script-0",{"src":"/_next/static/chunks/1hi7vo13rlcjt.js","async":true}]],["$","$Lc",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":"$f","s":"$8"}}]]
+15:X
+15:C
+18:X
+18:C
+0:{"t":{"t":{"s":"","h":49234,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2bjd260dc53lv.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3l5l8-x2c57rc.js","async":true}]],["$","html",null,{"lang":"id","children":["$","body",null,{"className":"min-h-screen bg-slate-50 text-slate-900","children":[["$","nav",null,{"className":"border-b border-slate-200 bg-white","children":["$","div",null,{"className":"mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-3.5","children":[["$","$L3",null,{"href":"/","className":"font-black tracking-tight text-indigo-800","children":"LAYARKITA"}],["$","div",null,{"className":"flex gap-5 text-sm font-semibold text-slate-700","children":[["$","$L3",null,{"href":"/","children":"Watchlist"}],["$","$L3",null,{"href":"/film","children":"Jelajahi film"}],["$","$L3",null,{"href":"/api/watchlist","target":"_blank","children":"JSON API"}]]}]]}]}],["$","main",null,{"className":"mx-auto max-w-5xl px-5 py-7 sm:px-6","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]]}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L11",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$a",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"LayarKita - Katalog Film"}],["$","meta","1",{"name":"description","content":"Watchlist film, data fetching, dan Route Handlers CRUD dengan Next.js 16"}]]}]}],null]}],null]}],"p":"$@14","v":"$15","s":"$8"}},"a":"$@16","u":"$@17","b":"hO6efZQ99uEfx7qkiLdre","r":"$18"}
+d:null
+17:false
+16:null
+6:"$undefined"
+14:"$undefined"
