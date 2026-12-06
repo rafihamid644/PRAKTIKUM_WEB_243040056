@@ -1,8 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const STATUS = ["Akan ditonton", "Sedang ditonton", "Selesai"];
+const STATUS_CLASS = {
+  "Akan ditonton": "bg-amber-100 text-amber-800",
+  "Sedang ditonton": "bg-sky-100 text-sky-800",
+  Selesai: "bg-emerald-100 text-emerald-800",
+};
 const inputClass = "w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100";
 
 export default function WatchlistClient({ initialWatchlist }) {
@@ -16,14 +21,20 @@ export default function WatchlistClient({ initialWatchlist }) {
   const [pesan, setPesan] = useState("");
   const [jenisPesan, setJenisPesan] = useState("error");
 
-  async function muatWatchlist() {
+  useEffect(() => {
+    if (jenisPesan !== "success" || !pesan) return undefined;
+    const timer = window.setTimeout(() => setPesan(""), 3000);
+    return () => window.clearTimeout(timer);
+  }, [jenisPesan, pesan]);
+
+  async function muatWatchlist({ keepMessage = false } = {}) {
     setLoading(true);
     try {
       const response = await fetch("/api/watchlist");
       const hasil = await response.json();
       if (!response.ok) throw new Error(hasil.pesan || "Gagal memuat watchlist.");
       setFilm(hasil.data);
-      setPesan("");
+      if (!keepMessage) setPesan("");
     } catch (error) {
       setPesan(error.message);
       setJenisPesan("error");
@@ -54,7 +65,7 @@ export default function WatchlistClient({ initialWatchlist }) {
       setJenisPesan("success");
       setPesan(hasil.pesan);
       resetForm();
-      await muatWatchlist();
+      await muatWatchlist({ keepMessage: true });
     } catch (error) {
       setJenisPesan("error");
       setPesan(error.message);
@@ -83,7 +94,7 @@ export default function WatchlistClient({ initialWatchlist }) {
       if (!response.ok) throw new Error(hasil.pesan || "Gagal mengubah status.");
       setJenisPesan("success");
       setPesan(hasil.pesan);
-      await muatWatchlist();
+      await muatWatchlist({ keepMessage: true });
     } catch (error) {
       setJenisPesan("error");
       setPesan(error.message);
@@ -99,7 +110,7 @@ export default function WatchlistClient({ initialWatchlist }) {
       if (!response.ok) throw new Error(hasil.pesan || "Gagal menghapus film.");
       setJenisPesan("success");
       setPesan(hasil.pesan);
-      await muatWatchlist();
+      await muatWatchlist({ keepMessage: true });
     } catch (error) {
       setJenisPesan("error");
       setPesan(error.message);
@@ -157,7 +168,7 @@ export default function WatchlistClient({ initialWatchlist }) {
             <h2 className="text-xl font-extrabold">Watchlist saya</h2>
             <p className="mt-1 text-sm text-slate-500">GET /api/watchlist · Kelola progres dan detail film.</p>
           </div>
-          <button onClick={muatWatchlist} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold hover:bg-slate-50">Muat ulang</button>
+          <button onClick={() => muatWatchlist()} className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold hover:bg-slate-50">Muat ulang</button>
         </div>
         {loading ? (
           <p className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500">Memuat watchlist...</p>
@@ -172,7 +183,12 @@ export default function WatchlistClient({ initialWatchlist }) {
                     <p className="text-xs font-bold uppercase tracking-wide text-indigo-600">{item.genre} <span className="text-slate-400">·</span> {item.tahun}</p>
                     <h3 className="mt-1 text-lg font-bold">{item.judul}</h3>
                   </div>
-                  <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-800">ID {item.id}</span>
+                  <div className="flex flex-col items-end gap-2">
+                    <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-800">ID {item.id}</span>
+                    <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${STATUS_CLASS[item.status]}`}>
+                      {item.status}
+                    </span>
+                  </div>
                 </div>
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4">
                   <select aria-label={`Status ${item.judul}`} value={item.status} onChange={(event) => ubahStatus(item, event.target.value)} className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold">

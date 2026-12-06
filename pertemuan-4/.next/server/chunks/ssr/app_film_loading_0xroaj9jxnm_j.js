@@ -1,3 +1,0 @@
-module.exports=[26466,a=>{"use strict";var b=a.i(7997);a.s(["default",0,function(){return(0,b.jsxs)("div",{className:"space-y-5","aria-live":"polite",children:[(0,b.jsx)("p",{className:"animate-pulse text-sm font-semibold text-indigo-800",children:"Mengambil daftar film dari TVmaze..."}),(0,b.jsx)("div",{className:"grid gap-4 sm:grid-cols-2 lg:grid-cols-3",children:[1,2,3,4,5,6].map(a=>(0,b.jsx)("div",{className:"h-56 animate-pulse rounded-2xl bg-slate-200"},a))})]})}])},4999,function(a){a.n(a.i(26466))}];
-
-//# sourceMappingURL=app_film_loading_0xroaj9jxnm_j.js.map

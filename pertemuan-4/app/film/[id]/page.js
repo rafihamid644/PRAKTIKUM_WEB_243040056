@@ -1,17 +1,35 @@
+import { cache } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+
+const getSerial = cache(async (id) => {
+  const response = await fetch(`https://api.tvmaze.com/shows/${id}`, {
+    cache: "no-store",
+  });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error("Gagal mengambil detail dari TVmaze API.");
+  return response.json();
+});
+
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  if (!/^[1-9]\d*$/.test(id)) notFound();
+
+  const show = await getSerial(id);
+  if (!show) notFound();
+
+  return {
+    title: `${show.name} - LayarKita`,
+    description: `Informasi dan ringkasan serial TV ${show.name}.`,
+  };
+}
 
 export default async function DetailFilmPage({ params }) {
   const { id } = await params;
   if (!/^[1-9]\d*$/.test(id)) notFound();
 
-  const response = await fetch(`https://api.tvmaze.com/shows/${id}`, {
-    next: { revalidate: 3600 },
-  });
-  if (response.status === 404) notFound();
-  if (!response.ok) throw new Error("Gagal mengambil detail dari TVmaze API.");
-
-  const show = await response.json();
+  const show = await getSerial(id);
+  if (!show) notFound();
   const ringkasan = (show.summary || "Belum ada ringkasan untuk serial ini.")
     .replace(/<[^>]*>/g, " ")
     .replace(/\s+/g, " ")

@@ -107,7 +107,7 @@ self.__SERVER_FILES_MANIFEST={
     },
     "outputFileTracingRoot": "C:\\Tugas09_Integrasi_B_243040056\\PRAKTIKUM_WEB_243040056\\pertemuan-4",
     "enablePrerenderSourceMaps": true,
-    "cacheComponents": true,
+    "cacheComponents": false,
     "cacheLife": {
       "default": {
         "stale": 300,
@@ -162,7 +162,7 @@ self.__SERVER_FILES_MANIFEST={
       "serverMinification": true,
       "linkNoTouchStart": false,
       "caseSensitiveRoutes": false,
-      "cachedNavigations": true,
+      "cachedNavigations": false,
       "dynamicOnHover": false,
       "reactBrowserBailout": true,
       "useOffline": false,
@@ -228,7 +228,7 @@ self.__SERVER_FILES_MANIFEST={
       "transitionIndicator": false,
       "gestureTransition": false,
       "inlineCss": false,
-      "useCache": true,
+      "useCache": false,
       "useCacheStaticRootParamTracking": false,
       "globalNotFound": false,
       "explicitParallelRouteChildren": true,
@@ -324,7 +324,6 @@ self.__SERVER_FILES_MANIFEST={
         "react-icons/vsc",
         "react-icons/wi"
       ],
-      "cacheComponents": true,
       "useCacheTimeout": 54,
       "instantInsights": {
         "validationLevel": "warning"
@@ -335,19 +334,10 @@ self.__SERVER_FILES_MANIFEST={
     "htmlLimitedBots": "[\\w-]+-Google|Google-[\\w-]+|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight",
     "bundlePagesRouterDependencies": false,
     "configFileName": "next.config.mjs",
-    "partialPrefetching": true,
     "turbopack": {
-      "rules": {
-        "*.css": {
-          "loaders": [
-            "@tailwindcss/turbopack"
-          ],
-          "as": "*.css"
-        }
-      },
       "root": "C:\\Tugas09_Integrasi_B_243040056\\PRAKTIKUM_WEB_243040056\\pertemuan-4"
     },
-    "repoRoot": "C:\\Tugas09_Integrasi_B_243040056\\PRAKTIKUM_WEB_243040056\\pertemuan-4",
+    "repoRoot": "C:\\Tugas09_Integrasi_B_243040056\\PRAKTIKUM_WEB_243040056",
     "distDirRoot": ".next"
   },
   "appDir": "C:\\Tugas09_Integrasi_B_243040056\\PRAKTIKUM_WEB_243040056\\pertemuan-4",

@@ -1,8 +1,10 @@
+import { Suspense } from "react";
 import Link from "next/link";
+import LoadingFilm from "./LoadingFilm";
 
-export default async function FilmPage() {
+async function FilmCatalog() {
   const response = await fetch("https://api.tvmaze.com/shows?page=0", {
-    next: { revalidate: 3600 },
+    cache: "no-store",
   });
   if (!response.ok) {
     throw new Error("Gagal mengambil katalog dari TVmaze API.");
@@ -14,7 +16,7 @@ export default async function FilmPage() {
       <div className="mb-6">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-600">Data dari TVmaze API</p>
         <h1 className="mt-2 text-3xl font-black tracking-tight">Temukan tontonan baru</h1>
-        <p className="mt-2 text-sm text-slate-600">Halaman ini mengambil katalog secara langsung dari API publik menggunakan Server Component.</p>
+        <p className="mt-2 text-sm text-slate-600">Jelajahi serial TV yang diambil langsung dari API publik menggunakan Server Component.</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {shows.map((show) => (
@@ -30,5 +32,13 @@ export default async function FilmPage() {
       </div>
       <p className="mt-5 text-xs text-slate-500">Sumber: <a className="underline" href="https://www.tvmaze.com/api" target="_blank" rel="noreferrer">TVmaze API</a></p>
     </section>
+  );
+}
+
+export default function FilmPage() {
+  return (
+    <Suspense fallback={<LoadingFilm />}>
+      <FilmCatalog />
+    </Suspense>
   );
 }

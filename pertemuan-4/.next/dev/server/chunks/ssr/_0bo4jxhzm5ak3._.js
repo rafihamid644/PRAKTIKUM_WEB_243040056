@@ -16,6 +16,11 @@ const STATUS = [
     "Sedang ditonton",
     "Selesai"
 ];
+const STATUS_CLASS = {
+    "Akan ditonton": "bg-amber-100 text-amber-800",
+    "Sedang ditonton": "bg-sky-100 text-sky-800",
+    Selesai: "bg-emerald-100 text-emerald-800"
+};
 const inputClass = "w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100";
 function WatchlistClient({ initialWatchlist }) {
     const [film, setFilm] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(initialWatchlist);
@@ -27,14 +32,22 @@ function WatchlistClient({ initialWatchlist }) {
     const [busy, setBusy] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
     const [pesan, setPesan] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])("");
     const [jenisPesan, setJenisPesan] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])("error");
-    async function muatWatchlist() {
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        if (jenisPesan !== "success" || !pesan) return undefined;
+        const timer = window.setTimeout(()=>setPesan(""), 3000);
+        return ()=>window.clearTimeout(timer);
+    }, [
+        jenisPesan,
+        pesan
+    ]);
+    async function muatWatchlist({ keepMessage = false } = {}) {
         setLoading(true);
         try {
             const response = await fetch("/api/watchlist");
             const hasil = await response.json();
             if (!response.ok) throw new Error(hasil.pesan || "Gagal memuat watchlist.");
             setFilm(hasil.data);
-            setPesan("");
+            if (!keepMessage) setPesan("");
         } catch (error) {
             setPesan(error.message);
             setJenisPesan("error");
@@ -69,7 +82,9 @@ function WatchlistClient({ initialWatchlist }) {
             setJenisPesan("success");
             setPesan(hasil.pesan);
             resetForm();
-            await muatWatchlist();
+            await muatWatchlist({
+                keepMessage: true
+            });
         } catch (error) {
             setJenisPesan("error");
             setPesan(error.message);
@@ -103,7 +118,9 @@ function WatchlistClient({ initialWatchlist }) {
             if (!response.ok) throw new Error(hasil.pesan || "Gagal mengubah status.");
             setJenisPesan("success");
             setPesan(hasil.pesan);
-            await muatWatchlist();
+            await muatWatchlist({
+                keepMessage: true
+            });
         } catch (error) {
             setJenisPesan("error");
             setPesan(error.message);
@@ -120,7 +137,9 @@ function WatchlistClient({ initialWatchlist }) {
             if (!response.ok) throw new Error(hasil.pesan || "Gagal menghapus film.");
             setJenisPesan("success");
             setPesan(hasil.pesan);
-            await muatWatchlist();
+            await muatWatchlist({
+                keepMessage: true
+            });
         } catch (error) {
             setJenisPesan("error");
             setPesan(error.message);
@@ -137,7 +156,7 @@ function WatchlistClient({ initialWatchlist }) {
                         children: "Ruang menontonmu"
                     }, void 0, false, {
                         fileName: "[project]/app/components/WatchlistClient.js",
-                        lineNumber: 112,
+                        lineNumber: 123,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -145,7 +164,7 @@ function WatchlistClient({ initialWatchlist }) {
                         children: "Simpan film yang ingin kamu tonton."
                     }, void 0, false, {
                         fileName: "[project]/app/components/WatchlistClient.js",
-                        lineNumber: 113,
+                        lineNumber: 124,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -153,7 +172,7 @@ function WatchlistClient({ initialWatchlist }) {
                         children: "Kelola watchlist pribadi dan pantau progres menonton dengan API Next.js."
                     }, void 0, false, {
                         fileName: "[project]/app/components/WatchlistClient.js",
-                        lineNumber: 114,
+                        lineNumber: 125,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -167,7 +186,7 @@ function WatchlistClient({ initialWatchlist }) {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/components/WatchlistClient.js",
-                                lineNumber: 116,
+                                lineNumber: 127,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -175,19 +194,19 @@ function WatchlistClient({ initialWatchlist }) {
                                 children: "CRUD · Route Handlers"
                             }, void 0, false, {
                                 fileName: "[project]/app/components/WatchlistClient.js",
-                                lineNumber: 117,
+                                lineNumber: 128,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/components/WatchlistClient.js",
-                        lineNumber: 115,
+                        lineNumber: 126,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/components/WatchlistClient.js",
-                lineNumber: 111,
+                lineNumber: 122,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -202,7 +221,7 @@ function WatchlistClient({ initialWatchlist }) {
                                 children: editId ? "Edit data film" : "Tambah ke watchlist"
                             }, void 0, false, {
                                 fileName: "[project]/app/components/WatchlistClient.js",
-                                lineNumber: 123,
+                                lineNumber: 134,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -210,13 +229,13 @@ function WatchlistClient({ initialWatchlist }) {
                                 children: editId ? `Mengubah film ID ${editId} melalui PATCH.` : "Tambahkan film baru melalui POST."
                             }, void 0, false, {
                                 fileName: "[project]/app/components/WatchlistClient.js",
-                                lineNumber: 124,
+                                lineNumber: 135,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/components/WatchlistClient.js",
-                        lineNumber: 122,
+                        lineNumber: 133,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -235,13 +254,13 @@ function WatchlistClient({ initialWatchlist }) {
                                         className: inputClass
                                     }, void 0, false, {
                                         fileName: "[project]/app/components/WatchlistClient.js",
-                                        lineNumber: 129,
+                                        lineNumber: 140,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/components/WatchlistClient.js",
-                                lineNumber: 127,
+                                lineNumber: 138,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -257,13 +276,13 @@ function WatchlistClient({ initialWatchlist }) {
                                         className: inputClass
                                     }, void 0, false, {
                                         fileName: "[project]/app/components/WatchlistClient.js",
-                                        lineNumber: 133,
+                                        lineNumber: 144,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/components/WatchlistClient.js",
-                                lineNumber: 131,
+                                lineNumber: 142,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -281,19 +300,19 @@ function WatchlistClient({ initialWatchlist }) {
                                         className: inputClass
                                     }, void 0, false, {
                                         fileName: "[project]/app/components/WatchlistClient.js",
-                                        lineNumber: 137,
+                                        lineNumber: 148,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/components/WatchlistClient.js",
-                                lineNumber: 135,
+                                lineNumber: 146,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/components/WatchlistClient.js",
-                        lineNumber: 126,
+                        lineNumber: 137,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -305,7 +324,7 @@ function WatchlistClient({ initialWatchlist }) {
                                 children: busy ? "Menyimpan..." : editId ? "Simpan perubahan" : "Tambah film"
                             }, void 0, false, {
                                 fileName: "[project]/app/components/WatchlistClient.js",
-                                lineNumber: 141,
+                                lineNumber: 152,
                                 columnNumber: 11
                             }, this),
                             editId && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -315,19 +334,19 @@ function WatchlistClient({ initialWatchlist }) {
                                 children: "Batal"
                             }, void 0, false, {
                                 fileName: "[project]/app/components/WatchlistClient.js",
-                                lineNumber: 144,
+                                lineNumber: 155,
                                 columnNumber: 22
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/components/WatchlistClient.js",
-                        lineNumber: 140,
+                        lineNumber: 151,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/components/WatchlistClient.js",
-                lineNumber: 121,
+                lineNumber: 132,
                 columnNumber: 7
             }, this),
             pesan && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -336,7 +355,7 @@ function WatchlistClient({ initialWatchlist }) {
                 children: pesan
             }, void 0, false, {
                 fileName: "[project]/app/components/WatchlistClient.js",
-                lineNumber: 149,
+                lineNumber: 160,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -351,7 +370,7 @@ function WatchlistClient({ initialWatchlist }) {
                                         children: "Watchlist saya"
                                     }, void 0, false, {
                                         fileName: "[project]/app/components/WatchlistClient.js",
-                                        lineNumber: 157,
+                                        lineNumber: 168,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -359,28 +378,28 @@ function WatchlistClient({ initialWatchlist }) {
                                         children: "GET /api/watchlist · Kelola progres dan detail film."
                                     }, void 0, false, {
                                         fileName: "[project]/app/components/WatchlistClient.js",
-                                        lineNumber: 158,
+                                        lineNumber: 169,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/components/WatchlistClient.js",
-                                lineNumber: 156,
+                                lineNumber: 167,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                onClick: muatWatchlist,
+                                onClick: ()=>muatWatchlist(),
                                 className: "rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold hover:bg-slate-50",
                                 children: "Muat ulang"
                             }, void 0, false, {
                                 fileName: "[project]/app/components/WatchlistClient.js",
-                                lineNumber: 160,
+                                lineNumber: 171,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/components/WatchlistClient.js",
-                        lineNumber: 155,
+                        lineNumber: 166,
                         columnNumber: 9
                     }, this),
                     loading ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -388,14 +407,14 @@ function WatchlistClient({ initialWatchlist }) {
                         children: "Memuat watchlist..."
                     }, void 0, false, {
                         fileName: "[project]/app/components/WatchlistClient.js",
-                        lineNumber: 163,
+                        lineNumber: 174,
                         columnNumber: 11
                     }, this) : film.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                         className: "rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500",
                         children: "Watchlist kosong. Tambahkan film pertamamu."
                     }, void 0, false, {
                         fileName: "[project]/app/components/WatchlistClient.js",
-                        lineNumber: 165,
+                        lineNumber: 176,
                         columnNumber: 11
                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "grid gap-4 md:grid-cols-2",
@@ -417,7 +436,7 @@ function WatchlistClient({ initialWatchlist }) {
                                                                 children: "·"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/app/components/WatchlistClient.js",
-                                                                lineNumber: 172,
+                                                                lineNumber: 183,
                                                                 columnNumber: 107
                                                             }, this),
                                                             " ",
@@ -425,7 +444,7 @@ function WatchlistClient({ initialWatchlist }) {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/app/components/WatchlistClient.js",
-                                                        lineNumber: 172,
+                                                        lineNumber: 183,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -433,30 +452,47 @@ function WatchlistClient({ initialWatchlist }) {
                                                         children: item.judul
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/components/WatchlistClient.js",
-                                                        lineNumber: 173,
+                                                        lineNumber: 184,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/components/WatchlistClient.js",
-                                                lineNumber: 171,
+                                                lineNumber: 182,
                                                 columnNumber: 19
                                             }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-800",
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "flex flex-col items-end gap-2",
                                                 children: [
-                                                    "ID ",
-                                                    item.id
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        className: "rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-800",
+                                                        children: [
+                                                            "ID ",
+                                                            item.id
+                                                        ]
+                                                    }, void 0, true, {
+                                                        fileName: "[project]/app/components/WatchlistClient.js",
+                                                        lineNumber: 187,
+                                                        columnNumber: 21
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        className: `rounded-full px-2.5 py-1 text-[11px] font-bold ${STATUS_CLASS[item.status]}`,
+                                                        children: item.status
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/app/components/WatchlistClient.js",
+                                                        lineNumber: 188,
+                                                        columnNumber: 21
+                                                    }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/components/WatchlistClient.js",
-                                                lineNumber: 175,
+                                                lineNumber: 186,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/components/WatchlistClient.js",
-                                        lineNumber: 170,
+                                        lineNumber: 181,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -471,12 +507,12 @@ function WatchlistClient({ initialWatchlist }) {
                                                         children: status
                                                     }, status, false, {
                                                         fileName: "[project]/app/components/WatchlistClient.js",
-                                                        lineNumber: 179,
+                                                        lineNumber: 195,
                                                         columnNumber: 45
                                                     }, this))
                                             }, void 0, false, {
                                                 fileName: "[project]/app/components/WatchlistClient.js",
-                                                lineNumber: 178,
+                                                lineNumber: 194,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -488,7 +524,7 @@ function WatchlistClient({ initialWatchlist }) {
                                                         children: "Edit"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/components/WatchlistClient.js",
-                                                        lineNumber: 182,
+                                                        lineNumber: 198,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -497,42 +533,42 @@ function WatchlistClient({ initialWatchlist }) {
                                                         children: "Hapus"
                                                     }, void 0, false, {
                                                         fileName: "[project]/app/components/WatchlistClient.js",
-                                                        lineNumber: 183,
+                                                        lineNumber: 199,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/app/components/WatchlistClient.js",
-                                                lineNumber: 181,
+                                                lineNumber: 197,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/components/WatchlistClient.js",
-                                        lineNumber: 177,
+                                        lineNumber: 193,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, item.id, true, {
                                 fileName: "[project]/app/components/WatchlistClient.js",
-                                lineNumber: 169,
+                                lineNumber: 180,
                                 columnNumber: 15
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/app/components/WatchlistClient.js",
-                        lineNumber: 167,
+                        lineNumber: 178,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/components/WatchlistClient.js",
-                lineNumber: 154,
+                lineNumber: 165,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/app/components/WatchlistClient.js",
-        lineNumber: 110,
+        lineNumber: 121,
         columnNumber: 5
     }, this);
 }
