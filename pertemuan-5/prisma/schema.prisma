@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Note {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String
+  category  String   @default("Umum")
+  createdAt DateTime @default(now())
+}
+
+model InventoryItem {
+  id          Int      @id @default(autoincrement())
+  name        String
+  category    String
+  quantity    Int      @default(0)
+  isAvailable Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
