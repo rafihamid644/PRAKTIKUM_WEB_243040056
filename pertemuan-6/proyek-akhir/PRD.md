@@ -33,6 +33,7 @@ dimuat ulang.
 
 - Tampilkan total pemasukan, total pengeluaran, dan saldo.
 - Pencarian judul/kategori tidak peka huruf besar/kecil.
+- Saat kolom pencarian berisi kata kunci, sediakan tombol untuk mengosongkannya.
 - Filter tersedia untuk `Semua`, `Pemasukan`, dan `Pengeluaran`.
 - Pencarian dan filter dapat digunakan bersamaan.
 
