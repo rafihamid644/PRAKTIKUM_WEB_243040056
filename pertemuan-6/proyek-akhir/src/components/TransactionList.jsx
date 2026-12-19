@@ -61,6 +61,16 @@ function TransactionList({
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Cari transaksi atau kategori..."
         />
+        {query && (
+          <button
+            className="clear-transaction-search"
+            type="button"
+            onClick={() => setQuery("")}
+            aria-label="Hapus pencarian"
+          >
+            ×
+          </button>
+        )}
       </label>
 
       <div className="transaction-filters" aria-label="Filter jenis transaksi">

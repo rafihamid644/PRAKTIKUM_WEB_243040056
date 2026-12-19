@@ -401,6 +401,24 @@
   font-size: 9px;
 }
 
+.clear-transaction-search {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #879188;
+  font-size: 16px;
+}
+
+.clear-transaction-search:hover {
+  background: #edf3ec;
+  color: var(--green-dark);
+}
+
 .transaction-filters {
   display: flex;
   gap: 5px;
